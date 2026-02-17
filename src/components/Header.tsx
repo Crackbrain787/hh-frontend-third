@@ -1,4 +1,4 @@
-
+import { NavLink } from 'react-router-dom';
 
 const Header = () => {
   return (
@@ -17,7 +17,7 @@ const Header = () => {
       gap: '40px',
     }}>
       
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <NavLink to="/vacancies" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
         <div style={{
           width: '30px',
           height: '30px',
@@ -40,53 +40,65 @@ const Header = () => {
         }}>
           .FrontEnd
         </span>
-      </div>
+      </NavLink>
 
-      
       <div style={{ 
         display: 'flex', 
         alignItems: 'center',
         gap: '24px',
         margin: '0 auto',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{
-            fontFamily: '"Open Sans", sans-serif',
-            fontSize: '14px',
-            color: '#0F0F10',
-          }}>
-            Вакансии FE
-          </span>
-          <div style={{
-            width: '6px',
-            height: '6px',
-            borderRadius: '50%',
-            backgroundColor: '#4263EB',
-          }}/>
-        </div>
+        <NavLink to="/vacancies" style={{ textDecoration: 'none' }}>
+          {({ isActive }) => (
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              color: isActive ? '#4263EB' : '#0F0F10',
+              fontWeight: isActive ? 600 : 400,
+              fontFamily: '"Open Sans", sans-serif',
+              fontSize: '14px',
+            }}>
+              <span>Вакансии FE</span>
+              {isActive && (
+                <div style={{
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  backgroundColor: '#4263EB'
+                }} />
+              )}
+            </div>
+          )}
+        </NavLink>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', opacity: 0.5 }}>
-          <img 
-            src="./user-circle.png" 
-            alt="User" 
-            style={{
-              width: '24px',
-              height: '24px',
-              borderRadius: '4px',
-              objectFit: 'cover',
-            }}
-          />
-          <span style={{
-            fontFamily: '"Open Sans", sans-serif',
-            fontSize: '14px',
-            color: 'rgba(15, 15, 16, 0.5)',
-          }}>
-            Обо мне
-          </span>
-        </div>
+        <NavLink to="/about" style={{ textDecoration: 'none' }}>
+          {({ isActive }) => (
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              opacity: isActive ? 1 : 0.5,
+              color: isActive ? '#4263EB' : 'rgba(15, 15, 16, 0.5)',
+              fontFamily: '"Open Sans", sans-serif',
+              fontSize: '14px',
+            }}>
+              <img 
+                src="./user-circle.png" 
+                alt="User" 
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  borderRadius: '4px',
+                  objectFit: 'cover',
+                }}
+              />
+              <span>Обо мне</span>
+            </div>
+          )}
+        </NavLink>
       </div>
 
-  
       <div style={{ width: '140px' }} />
     </header>
   );

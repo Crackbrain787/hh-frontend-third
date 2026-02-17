@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { updateFilters, setCurrentPage } from '../store/slices/vacanciesSlice';
-import Header from '../components/Header';
+
 import HeroSection from '../components/HeroSection';
 import SkillsAndCityFilter from '../components/SkillsAndCityFilter';
 import VacanciesList from '../components/VacanciesList';
@@ -86,7 +86,7 @@ const VacanciesPage = () => {
 
   return (
     <>
-      <Header />
+      
       <HeroSection />
       <div style={{ position: 'relative', width: '100%', minHeight: '100vh', paddingTop: '24px' }}>
         <div style={{ position: 'absolute', top: '24px', left: '220px', width: '317px' }}>

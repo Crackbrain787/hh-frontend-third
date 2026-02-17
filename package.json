@@ -2,7 +2,7 @@
   "name": "hh-vac-site",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://crackbrain787.github.io/hh-vacancies-site",
+  "homepage": "https://crackbrain787.github.io/hh-frontend-second",
   "type": "module",
   "scripts": {
     "dev": "vite",

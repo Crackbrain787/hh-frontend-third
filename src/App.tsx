@@ -5,6 +5,8 @@ import VacanciesPage from './pages/VacanciesPage';
 import { Routes, Route, HashRouter } from 'react-router-dom';
 import VacancyPage from './pages/VacancyPage';
 import NotFoundPage from './pages/NotFoundPage';
+import Layout from './components/Layout';
+import AboutPage from './pages/AboutPage';
 
 function App() {
   return (
@@ -95,12 +97,15 @@ function App() {
           `}
         </style>
          <Routes>
-            <Route path="/" element={<VacanciesPage />} />
-            <Route path="/vacancies" element={<VacanciesPage />} />
-            <Route path="/vacancies/moscow" element={<VacanciesPage />} />
-            <Route path="/vacancies/petersburg" element={<VacanciesPage />} />
-            <Route path="/vacancies/:id" element={<VacancyPage />} />
+            <Route path="/" element={<Layout />}>
+            <Route index element={<VacanciesPage />} />
+            <Route path="vacancies" element={<VacanciesPage />} />
+            <Route path="vacancies/moscow" element={<VacanciesPage />} />
+            <Route path="vacancies/petersburg" element={<VacanciesPage />} />
+            <Route path="vacancies/:id" element={<VacancyPage />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
+       </Route>
           </Routes>
         </HashRouter>
       </MantineProvider>

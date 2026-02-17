@@ -1,13 +1,13 @@
 import { Button, Container, Title, Text } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
-import Header from '../components/Header';
+
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
 
   return (
     <>
-      <Header />
+      
       <Container
         style={{
           position: 'absolute',

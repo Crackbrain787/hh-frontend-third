@@ -12,7 +12,7 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     css: true,
   },
-   base: '/hh-vacancies-site/',
+   base: '/hh-frontend-second/',
   server: {
     proxy: {
       '/api': {
